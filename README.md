@@ -1,6 +1,27 @@
 # SLADeck
 
-SLADeck is a portfolio-ready multi-tenant SaaS for support and operations teams. It manages service requests, SLAs, assignments, comments, immutable audit events, automated escalation notifications and operational analytics.
+SLADeck is a local multi-tenant SaaS MVP for support and operations teams. It manages service requests, SLAs, assignments, comments, immutable audit events, automated escalation notifications and operational analytics.
+
+**Stack:** Python · FastAPI · PostgreSQL · Redis · Celery · Next.js · TypeScript · Docker
+
+**Review links:** [Architecture](docs/architecture.md) · [Deployment considerations](docs/deployment.md) · [CI runs](https://github.com/marcellabongiolo/SLADeck/actions)
+
+## Problem and engineering decisions
+
+Support teams need to track service requests, response deadlines and resolution deadlines while keeping each organization's data isolated. SLADeck models this workflow as a local, reproducible portfolio application.
+
+| Engineering area | Implementation |
+|---|---|
+| API and authorization | FastAPI, access/refresh tokens and organization-scoped RBAC |
+| Persistence | PostgreSQL and Alembic migrations |
+| Background processing | Redis, Celery Worker and Beat for deadline checks |
+| Reliability | Idempotent SLA notifications and audit events |
+| Frontend | Next.js and TypeScript request and workspace workflows |
+| Verification | Backend integration tests, 90% coverage gate and Chromium regression tests with mocked API responses |
+
+**Reviewer walkthrough:** Start the Docker stack, create an account and workspace, configure an SLA policy, create a request, assign it and inspect its activity timeline and operational analytics. See the main workflow below for the full sequence.
+
+**Scope:** local portfolio MVP; no public deployment or production-scale validation is claimed.
 
 ## Architecture
 
